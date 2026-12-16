@@ -11,8 +11,10 @@ which is what the two-stage `FANOVASelect*` estimators do: a depth-2 screen pick
 may use only those pairs. Linear-leaf trees (`FANOVALinearGBDT*`, LightGBM) are limited to depth 1, so their
 components are main effects.
 
-It is distributed as one compiled wheel per platform under the Apache License 2.0. Plotting (plotly) is
-included: every component plot, the main-effects grid and the effects report work out of the box.
+It is distributed as compiled wheels under the PolyForm Internal Use License 1.0.0 and builds on
+[`modeva-tfm-core`](https://github.com/knowlytix/modeva-tfm-core), the Core edition of modeva-tfm, which pip
+installs with it. Plotting (plotly) is included: every component plot, the main-effects grid and the effects report
+work out of the box.
 
 ## Install
 
@@ -20,10 +22,12 @@ Download the wheel for your platform and Python version from the
 [releases](https://github.com/knowlytix/modeva-gbdt-core/releases), or let pip pick it:
 
 ```
-pip install modeva-gbdt-core xgboost --find-links https://github.com/knowlytix/modeva-gbdt-core/releases/expanded_assets/v0.1.0
+pip install modeva-gbdt-core xgboost \
+    --find-links https://github.com/knowlytix/modeva-gbdt-core/releases/expanded_assets/v0.1.1 \
+    --find-links https://github.com/knowlytix/modeva-tfm-core/releases/expanded_assets/v0.1.0
 ```
 
-Wheels are built for CPython 3.11 to 3.13 on Windows (x86-64), Linux (manylinux, x86-64 and aarch64) and macOS 11 or later
+Wheels are built for CPython 3.11 to 3.13 on Windows (x86-64), Linux (manylinux, x86-64) and macOS 11 or later
 (arm64 and x86-64). The import name is `modeva_gbdt`. Install `xgboost`, `lightgbm` or `catboost` for the backend
 you use. On macOS, XGBoost and LightGBM need the OpenMP runtime: `brew install libomp`.
 
@@ -52,4 +56,4 @@ m.report(X, y)                   # effects report (variance shares by component 
 
 ## License
 
-Apache License 2.0; see `LICENSE` and `NOTICE`.
+PolyForm Internal Use License 1.0.0; see `LICENSE` and `NOTICE`. It allows any organization, commercial ones included, to use the software for its internal business operations, and does not allow redistribution. Higher-order interactions and the other Pro features are in modeva-gbdt Pro, licensed separately.
