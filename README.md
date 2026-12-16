@@ -17,10 +17,10 @@ included: every component plot, the main-effects grid and the effects report wor
 ## Install
 
 Download the wheel for your platform and Python version from the
-[releases](https://github.com/asudjianto-xml/modeva-gbdt-core/releases), or let pip pick it:
+[releases](https://github.com/knowlytix/modeva-gbdt-core/releases), or let pip pick it:
 
 ```
-pip install modeva-gbdt-core xgboost --find-links https://github.com/asudjianto-xml/modeva-gbdt-core/releases/expanded_assets/v0.1.0
+pip install modeva-gbdt-core xgboost --find-links https://github.com/knowlytix/modeva-gbdt-core/releases/expanded_assets/v0.1.0
 ```
 
 Wheels are built for CPython 3.11 to 3.13 on Windows (x86-64), Linux (manylinux, x86-64 and aarch64) and macOS 11 or later
