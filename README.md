@@ -1,41 +1,31 @@
-# modeva-gbdt Basic
+# modeva-gbdt Core
 
-`modeva-gbdt-basic` fits gradient-boosted trees with XGBoost, LightGBM or CatBoost and rewrites the fitted
+`modeva-gbdt-core` fits gradient-boosted trees with XGBoost, LightGBM or CatBoost and rewrites the fitted
 ensemble exactly as a purified functional-ANOVA model: an intercept plus main effects and two-way interactions.
 Each component has mean zero under the product of the training marginals, so the decomposition is unique and
 each component's variance share says how much of the model it carries.
 
-The Basic edition is limited to two-way interactions. A request that implies an interaction of three or more
+The Core edition is limited to two-way interactions. A request that implies an interaction of three or more
 features raises `ValueError`. Trees deeper than two are allowed when their interactions are restricted to pairs,
 which is what the two-stage `FANOVASelect*` estimators do: a depth-2 screen picks the pairs, and the final trees
-may use only those pairs.
+may use only those pairs. Linear-leaf trees (`FANOVALinearGBDT*`, LightGBM) are limited to depth 1, so their
+components are main effects.
 
-It is distributed as compiled wheels under the Apache License 2.0 and depends on the Apache-licensed
-[`modeva-core`](https://github.com/asudjianto-xml/modeva-core).
+It is distributed as one compiled wheel per platform under the Apache License 2.0. Plotting (plotly) is
+included: every component plot, the main-effects grid and the effects report work out of the box.
 
 ## Install
 
-Each [release](https://github.com/asudjianto-xml/modeva-gbdt-basic/releases) carries one wheel per platform and
-Python version, and the `modeva-core` wheel it depends on. pip picks nothing automatically from a release page, so
-install `modeva-core` first and then the wheel that matches your system, for example on Linux with Python 3.12:
+Download the wheel for your platform and Python version from the
+[releases](https://github.com/asudjianto-xml/modeva-gbdt-core/releases), or let pip pick it:
 
 ```
-R=https://github.com/asudjianto-xml/modeva-gbdt-basic/releases/download/v0.1.0
-pip install $R/modeva_core-0.1.0-py3-none-any.whl
-pip install $R/modeva_gbdt_basic-0.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
-pip install xgboost        # or lightgbm / catboost
+pip install modeva-gbdt-core xgboost --find-links https://github.com/asudjianto-xml/modeva-gbdt-core/releases/expanded_assets/v0.1.0
 ```
 
-| Platform | Wheel suffix |
-|---|---|
-| Windows x86-64 | `cp3XX-cp3XX-win_amd64.whl` |
-| Linux x86-64 (glibc 2.17 or later) | `cp3XX-cp3XX-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl` |
-| macOS 11 or later, Apple silicon | `cp3XX-cp3XX-macosx_11_0_arm64.whl` |
-| macOS 11 or later, Intel | `cp3XX-cp3XX-macosx_11_0_x86_64.whl` |
-
-`cp3XX` is `cp311`, `cp312` or `cp313` for CPython 3.11, 3.12 or 3.13. The import name is `modeva_gbdt`. On macOS,
-XGBoost needs the OpenMP runtime: `brew install libomp`. The source of `modeva-core` is at
-[asudjianto-xml/modeva-core](https://github.com/asudjianto-xml/modeva-core).
+Wheels are built for CPython 3.11 to 3.13 on Windows (x86-64), Linux (manylinux, x86-64) and macOS 11 or later
+(arm64 and x86-64). The import name is `modeva_gbdt`. Install `xgboost`, `lightgbm` or `catboost` for the backend
+you use. On macOS, XGBoost and LightGBM need the OpenMP runtime: `brew install libomp`.
 
 ## Example
 
@@ -53,8 +43,13 @@ s = FANOVASelectGBDTClassifier("xgboost", screen_depth=2, final_depth=4, min_var
                                early_stopping_rounds=100, random_state=0).fit(X, y)
 s.selected_interactions_
 s.predict_components(X)          # per-row value of every component
+
+from modeva_gbdt import plot_component, plot_main_effects
+plot_main_effects(m, X=X)        # every main effect on one grid
+plot_component(m, ("utilization", "income"), X=X)   # a pair as a heatmap
+m.report(X, y)                   # effects report (variance shares by component and order)
 ```
 
 ## License
 
-Apache License 2.0; see `LICENSE`.
+Apache License 2.0; see `LICENSE` and `NOTICE`.
