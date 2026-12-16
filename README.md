@@ -56,4 +56,4 @@ m.report(X, y)                   # effects report (variance shares by component 
 
 ## License
 
-PolyForm Internal Use License 1.0.0; see `LICENSE` and `NOTICE`. It allows any organization, commercial ones included, to use the software for its internal business operations, and does not allow redistribution. Higher-order interactions and the other Pro features are in modeva-gbdt Pro, licensed separately.
+PolyForm Internal Use License 1.0.0; see `LICENSE` and `NOTICE`. It allows any organization, commercial ones included, to use the software for its internal business operations, and does not allow redistribution. Higher-order interactions and the other Pro features are in modeva-gbdt Pro, which is free for noncommercial use under the PolyForm Noncommercial License 1.0.0; commercial use of Pro requires a commercial license.
