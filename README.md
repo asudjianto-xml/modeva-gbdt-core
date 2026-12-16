@@ -23,7 +23,7 @@ Download the wheel for your platform and Python version from the
 pip install modeva-gbdt-core xgboost --find-links https://github.com/asudjianto-xml/modeva-gbdt-core/releases/expanded_assets/v0.1.0
 ```
 
-Wheels are built for CPython 3.11 to 3.13 on Windows (x86-64), Linux (manylinux, x86-64) and macOS 11 or later
+Wheels are built for CPython 3.11 to 3.13 on Windows (x86-64), Linux (manylinux, x86-64 and aarch64) and macOS 11 or later
 (arm64 and x86-64). The import name is `modeva_gbdt`. Install `xgboost`, `lightgbm` or `catboost` for the backend
 you use. On macOS, XGBoost and LightGBM need the OpenMP runtime: `brew install libomp`.
 
